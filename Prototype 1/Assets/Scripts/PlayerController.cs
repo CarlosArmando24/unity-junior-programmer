@@ -1,19 +1,27 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
 
     public float speed = 10f;
+    public float turnSpeed;
+    public InputAction moveAction;
+    public Vector2 moveInput;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        moveAction.Enable();
     }
 
     // Update is called once per frame
     void Update()
     {
+        moveInput = moveAction.ReadValue<Vector2>();
         // We'll move the vehicle forward
-        transform.Translate(Vector3.forward * Time.deltaTime * speed); // speed meters per second
+        transform.Translate(Vector3.forward * Time.deltaTime * speed * moveInput.y); // speed meters per second
+        transform.Rotate(Vector3.up * Time.deltaTime * turnSpeed * moveInput.x); // The vehicle will be able to ratate
+        //transform.Translate(Vector3.right * Time.deltaTime * turnSpeed * moveInput.x);
     }
 }
